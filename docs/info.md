@@ -21,39 +21,26 @@ When there is no sunlight, the system uses grid electricity or battery power as 
 
 Start the simulation in Wokwi and use the switches to change the conditions:
 
-A: Solar power
-
-B: Grid power
-
-C: Battery available
-
-D: Light switch
-
-E: Battery preference
-
-F: Battery full
-
-X: Extra solar energy
+  A: Solar power
+  B: Grid power
+  C: Battery available
+  D: Light switch
+  E: Battery preference
+  F: Battery full
+  X: Extra solar energy
 
 Turn the switches ON (1) or OFF (0) to test different situations.
 
 For example:
 
-ABCD: Uses solar energy to turn on the light.
-
-AC: Charges the battery.
-
-ABCFX: Sends extra energy to the grid.
-
-BCD: Uses grid electricity.
-
-BCDE: Uses battery power instead of grid electricity.
-
-CD: Uses the battery as emergency backup.
-
-ABCDX: Powers the light and charges the battery.
-
-ABCDFX: Powers the light and sends extra energy to the grid.
+  ABCD: Uses solar energy to turn on the light.
+  AC: Charges the battery.
+  ABCFX: Sends extra energy to the grid.
+  BCD: Uses grid electricity.
+  BCDE: Uses battery power instead of grid electricity.
+  CD: Uses the battery as emergency backup.
+  ABCDX: Powers the light and charges the battery.
+  ABCDFX: Powers the light and sends extra energy to the grid.
 
 The LEDs show which functions are active.
 
@@ -61,12 +48,9 @@ The LEDs show which functions are active.
 
 The project uses:
 
-DIP switches: To simulate different energy conditions.
-
-LEDs: To show the system's outputs.
-
-Clock generator: To control the flip-flops.
-
-Reset button: To restart the system.
+  DIP switches: To simulate different energy conditions.
+  LEDs: To show the system's outputs.
+  Clock generator: To control the flip-flops
+  Reset button: To restart the system.
 
 The solar panels, batteries, and electrical grid are simulated, so no real electricity is transferred.
