@@ -7,50 +7,64 @@ You can also include images in this folder and reference them in the markdown. E
 512 kb in size, and the combined size of all images must be less than 1 MB.
 -->
 
+
 ## How it works
 
-This project is a smart solar energy system that controls electricity from solar panels, batteries, and the electrical grid.
+This project is a **smart solar energy system** that controls electricity from solar panels, batteries, and the electrical grid.
 
-It uses logic gates and flip-flops to decide which energy source to use.
+It uses **logic gates and flip-flops** to decide which energy source to use.
 
-When sunlight is available, the system uses solar energy to power a light or charge the batteries. If the batteries are full, extra solar energy can be sent to the electrical grid.
+- **Solar Power:** When sunlight is available, the system uses solar energy to power the light.
+- **Battery Charging:** When the light is OFF, solar energy can charge the batteries.
+- **Energy Export:** If the batteries are full, extra solar energy can be sent to the electrical grid.
+- **Grid Power:** When there is no sunlight, the system uses grid electricity.
+- **Battery Backup:** If grid power is unavailable, the system uses the batteries.
 
-When there is no sunlight, the system uses grid electricity or battery power as a backup.
+---
 
 ## How to test
 
-Start the simulation in Wokwi and use the switches to change the conditions:
+1. Start the simulation in **Wokwi**.
+2. Press **RESET** to initialize the system.
+3. Use the DIP switches to change the energy conditions.
+4. Observe the LEDs to see which functions are active.
 
-  A: Solar power
-  B: Grid power
-  C: Battery available
-  D: Light switch
-  E: Battery preference
-  F: Battery full
-  X: Extra solar energy
+### Input switches
 
-Turn the switches ON (1) or OFF (0) to test different situations.
+- **A:** Solar power
+- **B:** Grid power
+- **C:** Battery available
+- **D:** Light switch
+- **E:** Battery preference
+- **F:** Battery full
+- **X:** Extra solar energy
 
-For example:
+**1 = ON | 0 = OFF**
 
-  ABCD: Uses solar energy to turn on the light.
-  AC: Charges the battery.
-  ABCFX: Sends extra energy to the grid.
-  BCD: Uses grid electricity.
-  BCDE: Uses battery power instead of grid electricity.
-  CD: Uses the battery as emergency backup.
-  ABCDX: Powers the light and charges the battery.
-  ABCDFX: Powers the light and sends extra energy to the grid.
+### Test configurations
 
-The LEDs show which functions are active.
+| Configuration | Inputs | Expected result |
+|---|---|---|
+| ABCD | `1111000` | Uses solar energy to power the light. |
+| AC | `1010000` | Charges the battery. |
+| ABCFX | `1110011` | Sends extra energy to the grid. |
+| BCD | `0111000` | Uses grid electricity. |
+| BCDE | `0111100` | Uses battery power instead of grid electricity. |
+| CD | `0011000` | Uses the battery as emergency backup. |
+| ABCDX | `1111001` | Powers the light and charges the battery. |
+| ABCDFX | `1111011` | Powers the light and exports extra energy. |
+
+**Note:** After changing the switches, allow the clock to advance so the flip-flops can update the system.
+
+---
 
 ## External hardware
 
-The project uses:
+The project uses the following simulated components:
 
-  DIP switches: To simulate different energy conditions.
-  LEDs: To show the system's outputs.
-  Clock generator: To control the flip-flops
-  Reset button: To restart the system.
+- **DIP switches:** Simulate different energy conditions.
+- **LEDs:** Show which outputs are active.
+- **Clock generator:** Controls the flip-flops.
+- **Reset button:** Restarts the system.
 
-The solar panels, batteries, and electrical grid are simulated, so no real electricity is transferred.
+**Note:** Solar panels, batteries, and the electrical grid are simulated using digital signals. No real electricity is transferred.
